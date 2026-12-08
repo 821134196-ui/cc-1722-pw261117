@@ -1,0 +1,18 @@
+{
+  "L": 1.0,
+  "N": 1000,
+  "D": 0.0002,
+  "c_initial": 0.0,
+  "dt": 0.02,
+  "scheme": "cn",
+  "phases": [
+    {"name": "forward", "t0": 0.0,  "t1": 25.0, "u":  0.02, "c_in": 1.0, "zero_bc": "noflux"},
+    {"name": "still",   "t0": 25.0, "t1": 35.0, "u":  0.0,  "c_in": 1.0, "zero_bc": "noflux"},
+    {"name": "reverse", "t0": 35.0, "t1": 60.0, "u": -0.02, "c_in": 0.5, "zero_bc": "noflux"}
+  ],
+  "probes": [0.02, 0.5, 0.98],
+  "sample_times": [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60],
+  "out_dir": "runs/reversal_json",
+  "csv_precision": 10,
+  "verbose": 1
+}

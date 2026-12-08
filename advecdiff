@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Root-level convenience launcher: builds the optimized solver on first use and
+# forwards all arguments to build/advecdiff.  The canonical build entry point
+# is ./build.sh; this wrapper exists so that  ./advecdiff <config>  works from
+# the repository root without a separate build step.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ ! -x "$ROOT/build/advecdiff" ]; then
+    "$ROOT/build.sh" release
+fi
+exec "$ROOT/build/advecdiff" "$@"

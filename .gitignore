@@ -32,3 +32,12 @@ test-results/
 *.sqlite3-shm
 *.sqlite3-journal
 !*.traineddata.gz
+
+# C++ build outputs and local run artifacts
+/build/
+/runs/
+/run_output/
+*.o
+*.obj
+*.gcno
+*.gcda
